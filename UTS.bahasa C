@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <string.h>
+
+int main(){
+    char nama[100];
+    float uts, uas, nilai_akhir;
+    const int KKM = 60;
+
+    printf("=== Sistem Penilaian SMKN 21 Jakarta ===\n");
+    printf("Masukkan nama Lengkap siswa: ");
+    fgets(nama, sizeof(nama), stdin);
+    nama[strcspn(nama, "\n")] = 0; // Hapus newLine
+
+    printf("Nilai UTS (0-100): ");
+    scanf("%f", &uts);
+    printf("Nilai UAS (0-100): ");
+    scanf("%f", &uas);
+
+    // Perhitungan nilai akhir
+    nilai_akhir = 0.0;
+    nilai_akhir = 0.4 * uts;
+    nilai_akhir += 0.6 * uas;
+
+    // Menentukan status
+    int lulus = (nilai_akhir >= KKM) && (uts >=40) && (uas >=40);
+
+    //Menampilkan hasil
+    printf("\n=== Hasil penilaian ===\n");
+    printf("Nama Siswa: %s\n", nama);
+    printf("Nilai UTS Siswa: %.2f\n, uts");
+    printf("Nilai UAS Siswa: %.2f\n, uas");
+    printf("KKM: %d\n", KKM);
+    printf("Status: %s\n", lulus ? "LULUS" : "GAGAL");
+
+    return 0;
+}

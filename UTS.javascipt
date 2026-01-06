@@ -1,0 +1,65 @@
+const readline = require('readline');
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+const KKM = 60;
+
+function getValidInput(prompt) {
+  return new Promise(resolve => {
+    rl.question(prompt, (input) => {
+      const value = parseFloat(input);
+      if (isNaN(value)) {
+        console.log("Input tidak valid! Masukkan angka.");
+        resolve(getValidInput(prompt));
+      } else {
+        resolve(value);
+      }
+    });
+  });
+}
+
+function getNilaiDalamRentang(prompt, min, max) {
+  return new Promise(resolve => {
+    rl.question(prompt, (input) => {
+      const value = parseFloat(input);
+      if (isNaN(value) || value < min || value > max) {
+        console.log(Nilai harus antara ${min} dan ${max}!);
+        resolve(getNilaiDalamRentang(prompt, min, max));
+      } else {
+        resolve(value);
+      }
+    });
+  });
+}
+
+async function main() {
+  rl.question("Masukkan nama lengkap Anda: ", async (nama) => {
+    const uts = await getNilaiDalamRentang("Masukkan nilai UTS (0–100): ", 0, 100);
+    const uas = await getNilaiDalamRentang("Masukkan nilai UAS (0–100): ", 0, 100);
+
+    // Hitung nilai akhir
+    let nilaiAkhir = (0.4 * uts) + (0.6 * uas);
+
+    // Tentukan status
+    let status;
+    if (nilaiAkhir >= KKM && uts >= 40 && uas >= 40) {
+      status = "LULUS";
+    } else {
+      status = "GAGAL";
+    }
+
+    // Tampilkan hasil
+    console.log("\n=== Hasil Penilaian ===");
+    console.log(Nama Lengkap Siswa: ${nama});
+    console.log(Nilai UTS: ${uts});
+    console.log(Nilai UAS: ${uas});
+    console.log(Nilai Akhir: ${nilaiAkhir});
+    console.log(Status: ${status});
+
+    rl.close();
+  });
+}
+
+main();

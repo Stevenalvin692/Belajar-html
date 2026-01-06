@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game BK - Pilihan Sikap</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e3f2fd;
+            text-align: center;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #2196f3;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1976d2;
+        }
+        #hasil {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎮 Game Pilihan Sikap</h2>
+    <p id="soal"></p>
+
+    <button onclick="jawab(true)">Pilihan A</button>
+    <button onclick="jawab(false)">Pilihan B</button>
+
+    <p id="hasil"></p>
+    <p>Skor: <span id="skor">0</span></p>
+</div>
+
+<script>
+    let skor = 0;
+    let index = 0;
+
+    const soal = [
+        {
+            tanya: "Kamu melihat teman mencontek saat ujian.\nA. Ikut mencontek\nB. Tetap jujur",
+            benar: false
+        },
+        {
+            tanya: "Kamu datang terlambat ke sekolah.\nA. Mengaku jujur\nB. Berbohong",
+            benar: true
+        },
+        {
+            tanya: "Temanmu kesulitan belajar.\nA. Membantu\nB. Mengabaikan",
+            benar: true
+        }
+    ];
+
+    function tampilSoal() {
+        document.getElementById("soal").innerText = soal[index].tanya;
+        document.getElementById("hasil").innerText = "";
+    }
+
+    function jawab(pilihan) {
+        if (pilihan === soal[index].benar) {
+            skor += 10;
+            document.getElementById("hasil").innerText = "✅ Sikap kamu benar!";
+        } else {
+            document.getElementById("hasil").innerText = "❌ Sikap kurang tepat.";
+        }
+
+        document.getElementById("skor").innerText = skor;
+        index++;
+
+        if (index < soal.length) {
+            setTimeout(tampilSoal, 1000);
+        } else {
+            document.getElementById("soal").innerText = "🎉 Game Selesai!\nSkor akhir: " + skor;
+        }
+    }
+
+    tampilSoal();
+</script>
+
+</body>
+</html>

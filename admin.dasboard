@@ -1,0 +1,120 @@
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AdminDashboardUI(
+    modifier: Modifier = Modifier,
+    isDarkTheme: Boolean = false
+) {
+    val colors = MaterialTheme.colorScheme
+    var selectedItemIndex by remember { mutableStateOf(0) }
+    var expanded by remember { mutableStateOf(false) }
+
+    val items = listOf("Dashboard", "User", "Book", "Transaction")
+
+    val stats = listOf(
+        DashboardStats(
+            title = "Buku",
+            value = "17",
+            icon = { Icon(Icons.Filled.Book, contentDescription = null) },
+            backgroundColor = colors.primary
+        ),
+        DashboardStats(
+            title = "Petugas",
+            value = "17",
+            icon = { Icon(Icons.Filled.Person, contentDescription = null) },
+            backgroundColor = colors.primary
+        ),
+        DashboardStats(
+            title = "Total Transaksi",
+            value = "17",
+            icon = { Icon(Icons.Filled.Payment, contentDescription = null) },
+            backgroundColor = colors.primary
+        )
+    )
+
+    Column(modifier = modifier.fillMaxSize()) {
+        // Header
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("Admin Dashboard", style = MaterialTheme.typography.titleLarge)
+            IconButton(onClick = {}) {
+                Icon(Icons.Filled.Menu, contentDescription = "Menu")
+            }
+        }
+
+        // Stats Cards
+        LazyRow(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        ) {
+            items(stats.size) { index ->
+                Card(
+                    modifier = Modifier
+                        .padding(end = 8.dp)
+                        .width(120.dp)
+                        .height(80.dp),
+                    colors = CardDefaults.cardColors(containerColor = stats[index].backgroundColor),
+                    elevation = CardDefaults.elevation(defaultElevation = 4.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        stats[index].icon()
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stats[index].value,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White
+                        )
+                        Text(
+                            text = stats[index].title,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.8f)
+                        )
+                    }
+                }
+            }
+        }
+
+        // Recent Activity
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Text("Recent Activity", style = MaterialTheme.typography.titleMedium)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text("Aktivitas terbaru akan ditampilkan di sini...")
+        }
+
+        // Bottom Navigation
+        BottomNavigation(
+            modifier = Modifier.fillMaxWidth(),
+            backgroundColor = colors.surface,
+            contentColor = colors.onSurface
+        ) {
+            items.forEachIndexed { index, item ->
+                BottomNavigationItem(
+                    selected = selectedItemIndex == index,
+                    onClick = { selectedItemIndex = index },
+                    icon = {
+                        when (item) {
+                            "Dashboard" -> Icon(Icons.Filled.Home, contentDescription = null)
+                            "User" -> Icon(Icons.Filled.Person, contentDescription = null)
+                            "Book" -> Icon(Icons.Filled.Book, contentDescription = null)
+                            "Transaction" -> Icon(Icons.Filled.Payment, contentDescription = null)
+                            else -> Icon(Icons.Filled.Home, contentDescription = null)
+                        }
+                    },
+                    label = { Text(item) }
+                )
+            }
+        }
+    }
+}
